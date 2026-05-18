@@ -3,22 +3,24 @@ recibe a, b con b≥a y devuelve un punto (x,y) aleatorio dentro de la elipse, d
 proporcional a la función f (x , y)= y
 2
 . Usar el método de la altura.*/
-void elipse(double a, double b, double *x, double *y)
+
+void elipse2(double a, double b, double *x, double *y)
 {
-    double w, range;
-    int accept = 0;
-    while(accept == 0)
+    double w;
+    while(1)
     {
+        *x = -a + 2*a*frand();
         *y = -b + 2*b*frand();
-        w = frand();
-        if(w < 3/(2*b*b*b)*(*y)*(*y))
+        if((*x * *x) / (a*a) + (*y * *y) / (b*b) <= 1)
         {
-            accept = 1;
+            w = (1 - (*x * *x)/(a*a))*b*b*frand();
+            if(w < (*y)*(*y))
+            {
+                return;
+            }
+        }
         }
     }
-    range = a*sqrt(1-(*y)*(*y)/(b*b));
-    *x = -range + 2*range*frand();
-}
 /*Sea un vector int v [4] cuyas componentes toman valores entre 0 y 9. Se pide escribir una
 función que reciba esos datos, y devuelva un entero de acuerdo al siguiente criterio (se pone un ejemplo para
 cada caso): 0 Cuando no se repite ningún número (5,7,3,2); 1 cuando hay una repetición y solo una (3,4,2,3). 2
@@ -39,6 +41,38 @@ int mus(int *v)
         }
     }
     if (points )
+}
+/*Considerar R
+n
+y una superficie esférica centrada en el origen y de radio r . Escribir
+
+completamente una función que reciba lo necesario y devuelva un punto de R
+n
+sobre dicha superficie esférica,
+
+distribuido uniformemente.*/
+void Q2(int d, double radio, double* puntos)
+{
+    int i;
+    double r_mod;
+    while(1)
+    {
+        r_mod = 0.0;
+        for(i=0;i<d;i++)
+        {
+            puntos[i] = -radio + 2*radio*frand(); /* Genera un punto aleatorio en el cubo circunscrito */
+            r_mod += puntos[i]*puntos[i]; /* Calcula la norma del vector */
+        }
+        r_mod = sqrt(r_mod);
+        if(r_mod <= radio)
+        {
+            for(i=0;i<d;i++)
+            {
+                puntos[i] = puntos[i]/r_mod*radio; /* Normaliza el vector para que esté sobre la esfera */
+            }
+            return;
+        }
+    }
 }
 /*Dado un tablero infinito cuyas celdas estan equitedas como (x,y) (enteros), escribir completamente
 una función que recibe una coordenas (x,y) y devuelve dos nuevas coordenadas (z,t) correspondiendo a un salto

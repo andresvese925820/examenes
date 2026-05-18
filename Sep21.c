@@ -64,10 +64,27 @@ void Alfil(int *pos)
     }
     pos[0]+=dist*rigth;
     pos[1]+=dist*up;
+}´
+void alfil(int *x0, int *y0)
+{
+    int x,y;
+    while(1)
+    {
+        x = (int)(frand()*8);
+        y = (int)(frand()*8);
+        if(abs(x-*x0)==abs(y-*y0))
+        {
+            *x0=x;
+            *y0=y;
+            return;
+        }
+    }
 }
 /*Pregunta 2 : Considerar una lotería tipo bono loto donde los números pueden ir desde 0 a N-1, y se generan al azar
 M números diferentes de este conjunto (sin repetirse) (M<N). Escribir completamente una función que recibe dos
 enteros N y M y devuelve M números al azar (equiprobables) en el intervalo [0,N-1] todos diferentes .*/
+
+
 void Loto(int N, int M, int *bolas)
 {
     int i,j,try;
